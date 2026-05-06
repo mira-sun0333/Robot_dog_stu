@@ -1,0 +1,6 @@
+build/
+install/
+log/
+ign_models/
+*.pyc
+__pycache__/
