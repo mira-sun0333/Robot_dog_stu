@@ -19,7 +19,7 @@
 - [Go2 描述文件 (URDF 模型)](https://github.com/unitreerobotics/unitree_ros/tree/master/robots/go2_description) 
 - [CHAMP 机器人配置](https://github.com/chvmp/robots)
 - [CHAMP 控制器](https://github.com/chvmp/champ)
-- [本仓库地址](https://github.com/mira-sun0333/robot_dog_stu)
+- [本仓库地址](https://github.com/mira-sun0333/Robot_dog_stu)
 
 ## 测试环境：
 - Ubuntu 22.04 (ROS2 Humble)
