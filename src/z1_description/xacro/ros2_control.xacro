@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="z1_ros2_control" params="name prefix:='' use_gripper:=false">
+
+        <ros2_control name="${name}" type="system">
+
+            <hardware>
+                <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+                <param name="use_sim_time">true</param>
+            </hardware>
+
+            <joint name="${prefix}joint1">
+                <command_interface name="position">
+                    <param name="min">${joint1_PositionMin}</param>
+                    <param name="max">${joint1_PositionMax}</param>
+                </command_interface>
+                <state_interface name="position">
+                    <param name="initial_value">0.0</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+
+            <joint name="${prefix}joint2">
+                <command_interface name="position">
+                    <param name="min">${joint2_PositionMin}</param>
+                    <param name="max">${joint2_PositionMax}</param>
+                </command_interface>
+                <state_interface name="position">
+                    <param name="initial_value">0.5</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+
+            <joint name="${prefix}joint3">
+                <command_interface name="position">
+                    <param name="min">${joint3_PositionMin}</param>
+                    <param name="max">${joint3_PositionMax}</param>
+                </command_interface>
+                <state_interface name="position">
+                    <param name="initial_value">-0.5</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+
+            <joint name="${prefix}joint4">
+                <command_interface name="position">
+                    <param name="min">${joint4_PositionMin}</param>
+                    <param name="max">${joint4_PositionMax}</param>
+                </command_interface>
+                <state_interface name="position">
+                    <param name="initial_value">0.0</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+
+            <joint name="${prefix}joint5">
+                <command_interface name="position">
+                    <param name="min">${joint5_PositionMin}</param>
+                    <param name="max">${joint5_PositionMax}</param>
+                </command_interface>
+                <state_interface name="position">
+                    <param name="initial_value">0.0</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+
+            <joint name="${prefix}joint6">
+                <command_interface name="position">
+                    <param name="min">${joint6_PositionMin}</param>
+                    <param name="max">${joint6_PositionMax}</param>
+                </command_interface>
+                <state_interface name="position">
+                    <param name="initial_value">0.0</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+
+            <xacro:if value="${use_gripper}">
+                <joint name="${prefix}jointGripper">
+                    <command_interface name="position">
+                        <param name="min">${Gripper_PositionMin}</param>
+                        <param name="max">${Gripper_PositionMax}</param>
+                    </command_interface>
+                    <state_interface name="position">
+                        <param name="initial_value">-0.01</param>
+                    </state_interface>
+                    <state_interface name="velocity"/>
+                </joint>
+            </xacro:if>
+
+        </ros2_control>
+
+    </xacro:macro>
+
+</robot>

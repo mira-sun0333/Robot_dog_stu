@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="z1_ign_gazebo" params="use_gripper:=false">
+
+        <!-- ===== Link Gazebo Properties (self_collide disabled to avoid locking joints) ===== -->
+
+        <gazebo reference="link00">
+            <self_collide>false</self_collide>
+            <mu1>0.2</mu1>
+            <mu2>0.2</mu2>
+        </gazebo>
+
+        <gazebo reference="link01">
+            <self_collide>false</self_collide>
+            <mu1>0.2</mu1>
+            <mu2>0.2</mu2>
+        </gazebo>
+
+        <gazebo reference="link02">
+            <self_collide>false</self_collide>
+            <mu1>0.2</mu1>
+            <mu2>0.2</mu2>
+        </gazebo>
+
+        <gazebo reference="link03">
+            <self_collide>false</self_collide>
+            <mu1>0.2</mu1>
+            <mu2>0.2</mu2>
+        </gazebo>
+
+        <gazebo reference="link04">
+            <self_collide>false</self_collide>
+            <mu1>0.2</mu1>
+            <mu2>0.2</mu2>
+        </gazebo>
+
+        <gazebo reference="link05">
+            <self_collide>false</self_collide>
+            <mu1>0.2</mu1>
+            <mu2>0.2</mu2>
+        </gazebo>
+
+        <gazebo reference="link06">
+            <self_collide>false</self_collide>
+            <mu1>0.2</mu1>
+            <mu2>0.2</mu2>
+        </gazebo>
+
+        <xacro:if value="${use_gripper}">
+            <gazebo reference="gripperStator">
+                <self_collide>false</self_collide>
+                <mu1>0.2</mu1>
+                <mu2>0.2</mu2>
+            </gazebo>
+
+            <gazebo reference="gripperMover">
+                <self_collide>false</self_collide>
+                <mu1>0.2</mu1>
+                <mu2>0.2</mu2>
+            </gazebo>
+        </xacro:if>
+
+        <!-- ===== Joint PID: only gripper needs this (light joint) ===== -->
+        <xacro:if value="${use_gripper}">
+            <gazebo reference="jointGripper">
+                <pid p="100.0" i="1.0" d="0.5" i_clamp="0.5"/>
+            </gazebo>
+        </xacro:if>
+
+        <!-- ===== Joint State Publisher Plugin ===== -->
+
+        <gazebo>
+            <plugin filename="ignition-gazebo-joint-state-publisher-system"
+                    name="ignition::gazebo::systems::JointStatePublisher">
+            </plugin>
+        </gazebo>
+
+        <!-- ===== ros2_control Plugin ===== -->
+
+        <gazebo>
+            <plugin filename="gz_ros2_control-system"
+                    name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+                <parameters>$(find z1_description)/config/ros2_control.yaml</parameters>
+            </plugin>
+        </gazebo>
+
+    </xacro:macro>
+
+</robot>

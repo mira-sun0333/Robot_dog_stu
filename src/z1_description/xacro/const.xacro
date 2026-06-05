@@ -1,0 +1,148 @@
+<?xml version="1.0"?>
+
+<robot name="z1_description" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Constants for robot dimensions -->
+
+    <xacro:property name="PI" value="3.1415926535897931"/>
+
+    <!-- Link 00 (1/10 mass for simulation) -->
+    <xacro:property name="L00_Mass" value="0.047"/>
+    <xacro:property name="L00_ComX" value="-0.00334984"/>
+    <xacro:property name="L00_ComY" value="-0.00013615"/>
+    <xacro:property name="L00_ComZ" value="0.02495843"/>
+    <xacro:property name="L00_Ixx" value="0.00000379"/>
+    <xacro:property name="L00_Ixy" value="-0.000000004"/>
+    <xacro:property name="L00_Ixz" value="-0.000000104"/>
+    <xacro:property name="L00_Iyy" value="0.00000415"/>
+    <xacro:property name="L00_Iyz" value="-0.000000010"/>
+    <xacro:property name="L00_Izz" value="0.00000531"/>
+
+    <!-- Link 01 -->
+    <xacro:property name="L01_Mass" value="0.067"/>
+    <xacro:property name="L01_ComX" value="0.00000247"/>
+    <xacro:property name="L01_ComY" value="-0.00025198"/>
+    <xacro:property name="L01_ComZ" value="0.02317169"/>
+    <xacro:property name="L01_Ixx" value="0.00001283"/>
+    <xacro:property name="L01_Ixy" value="-0.000000001"/>
+    <xacro:property name="L01_Ixz" value="-0.000000004"/>
+    <xacro:property name="L01_Iyy" value="0.00000719"/>
+    <xacro:property name="L01_Iyz" value="0.000000005"/>
+    <xacro:property name="L01_Izz" value="0.00000839"/>
+
+    <!-- Link 02 -->
+    <xacro:property name="L02_Mass" value="0.119"/>
+    <xacro:property name="L02_ComX" value="-0.11012601"/>
+    <xacro:property name="L02_ComY" value="0.00240029"/>
+    <xacro:property name="L02_ComZ" value="0.00158266"/>
+    <xacro:property name="L02_Ixx" value="0.00001021"/>
+    <xacro:property name="L02_Ixy" value="0.00000624"/>
+    <xacro:property name="L02_Ixz" value="0.000000051"/>
+    <xacro:property name="L02_Iyy" value="0.00024295"/>
+    <xacro:property name="L02_Iyz" value="-0.000000021"/>
+    <xacro:property name="L02_Izz" value="0.00024661"/>
+
+    <!-- Link 03 -->
+    <xacro:property name="L03_Mass" value="0.084"/>
+    <xacro:property name="L03_ComX" value="0.10609208"/>
+    <xacro:property name="L03_ComY" value="-0.00541815"/>
+    <xacro:property name="L03_ComZ" value="0.03476383"/>
+    <xacro:property name="L03_Ixx" value="0.00001081"/>
+    <xacro:property name="L03_Ixy" value="-0.000000867"/>
+    <xacro:property name="L03_Ixz" value="-0.00002081"/>
+    <xacro:property name="L03_Iyy" value="0.00009542"/>
+    <xacro:property name="L03_Iyz" value="-0.000000133"/>
+    <xacro:property name="L03_Izz" value="0.00008866"/>
+
+    <!-- Link 04 -->
+    <xacro:property name="L04_Mass" value="0.056"/>
+    <xacro:property name="L04_ComX" value="0.04366681"/>
+    <xacro:property name="L04_ComY" value="0.00364738"/>
+    <xacro:property name="L04_ComZ" value="-0.00170192"/>
+    <xacro:property name="L04_Ixx" value="0.00000316"/>
+    <xacro:property name="L04_Ixy" value="0.000000813"/>
+    <xacro:property name="L04_Ixz" value="0.000000409"/>
+    <xacro:property name="L04_Iyy" value="0.00000930"/>
+    <xacro:property name="L04_Iyz" value="-0.000000060"/>
+    <xacro:property name="L04_Izz" value="0.00000979"/>
+
+    <!-- Link 05 -->
+    <xacro:property name="L05_Mass" value="0.039"/>
+    <xacro:property name="L05_ComX" value="0.03121533"/>
+    <xacro:property name="L05_ComY" value="0.0"/>
+    <xacro:property name="L05_ComZ" value="0.00646316"/>
+    <xacro:property name="L05_Ixx" value="0.00000176"/>
+    <xacro:property name="L05_Ixy" value="0.000000004"/>
+    <xacro:property name="L05_Ixz" value="0.000000569"/>
+    <xacro:property name="L05_Iyy" value="0.00000559"/>
+    <xacro:property name="L05_Iyz" value="-0.000000001"/>
+    <xacro:property name="L05_Izz" value="0.00000539"/>
+
+    <!-- Link 06 -->
+    <xacro:property name="L06_Mass" value="0.029"/>
+    <xacro:property name="L06_ComX" value="0.02415690"/>
+    <xacro:property name="L06_ComY" value="-0.00017355"/>
+    <xacro:property name="L06_ComZ" value="-0.00143876"/>
+    <xacro:property name="L06_Ixx" value="0.00000183"/>
+    <xacro:property name="L06_Ixy" value="0.000000012"/>
+    <xacro:property name="L06_Ixz" value="0.000000005"/>
+    <xacro:property name="L06_Iyy" value="0.00000148"/>
+    <xacro:property name="L06_Iyz" value="0.000000001"/>
+    <xacro:property name="L06_Izz" value="0.00000147"/>
+
+    <!-- Link Gripper Stator -->
+    <xacro:property name="GripperStator_Mass" value="0.053"/>
+    <xacro:property name="GripperStator_ComX" value="0.04764427"/>
+    <xacro:property name="GripperStator_ComY" value="-0.00035819"/>
+    <xacro:property name="GripperStator_ComZ" value="-0.00249162"/>
+    <xacro:property name="GripperStator_Ixx" value="0.00000387"/>
+    <xacro:property name="GripperStator_Ixy" value="-0.000000036"/>
+    <xacro:property name="GripperStator_Ixz" value="0.000000766"/>
+    <xacro:property name="GripperStator_Iyy" value="0.00000686"/>
+    <xacro:property name="GripperStator_Iyz" value="0.000000021"/>
+    <xacro:property name="GripperStator_Izz" value="0.00000663"/>
+
+    <!-- Link Gripper Mover -->
+    <xacro:property name="GripperMover_Mass" value="0.028"/>
+    <xacro:property name="GripperMover_ComX" value="0.01320633"/>
+    <xacro:property name="GripperMover_ComY" value="0.00476708"/>
+    <xacro:property name="GripperMover_ComZ" value="0.00380534"/>
+    <xacro:property name="GripperMover_Ixx" value="0.00000177"/>
+    <xacro:property name="GripperMover_Ixy" value="0.000000168"/>
+    <xacro:property name="GripperMover_Ixz" value="-0.000000179"/>
+    <xacro:property name="GripperMover_Iyy" value="0.00000268"/>
+    <xacro:property name="GripperMover_Iyz" value="0.000000026"/>
+    <xacro:property name="GripperMover_Izz" value="0.00000357"/>
+
+    <!-- joint limits -->
+    <xacro:property name="jointDamping" value="0.01"/>
+    <xacro:property name="jointFriction" value="0.01"/>
+
+    <xacro:property name="torqueMax" value="30.0"/>
+    <xacro:property name="velocityMax" value="3.1415"/>
+    <xacro:property name="joint1_PositionMin" value="${-PI*150/180}"/>
+    <xacro:property name="joint1_PositionMax" value="${PI*150/180}"/>
+    <xacro:property name="joint2_PositionMin" value="0.0"/>
+    <xacro:property name="joint2_PositionMax" value="${PI*170/180}"/>
+    <xacro:property name="joint3_PositionMin" value="${-PI*165/180}"/>
+    <xacro:property name="joint3_PositionMax" value="0.0"/>
+    <xacro:property name="joint4_PositionMin" value="${-PI*87/180}"/>
+    <xacro:property name="joint4_PositionMax" value="${PI*87/180}"/>
+    <xacro:property name="joint5_PositionMin" value="${-PI*77/180}"/>
+    <xacro:property name="joint5_PositionMax" value="${PI*77/180}"/>
+    <xacro:property name="joint6_PositionMin" value="${-PI*160/180}"/>
+    <xacro:property name="joint6_PositionMax" value="${PI*160/180}"/>
+    <xacro:property name="Gripper_PositionMin" value="${-PI*90/180}"/>
+    <xacro:property name="Gripper_PositionMax" value="0.0"/>
+
+    <!-- collision size -->
+    <xacro:property name="motor_diameter" value="${0.065/2.0}"/>
+    <xacro:property name="motor_height" value="0.051"/>
+    <xacro:property name="arm1_diameter" value="${0.045/2.0}"/>
+    <xacro:property name="arm1_height" value="0.235"/>
+    <xacro:property name="arm2_diameter" value="${0.04/2.0}"/>
+    <xacro:property name="arm2_height" value="0.126"/>
+    <xacro:property name="gripperBox_X" value="0."/>
+    <xacro:property name="gripperBox_Y" value="0."/>
+    <xacro:property name="gripperBox_Z" value="0."/>
+</robot>

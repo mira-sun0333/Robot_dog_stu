@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="z1_description">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+    <xacro:arg name="use_fake_controller" default="true" />
+
+    <xacro:include filename="$(find z1_description)/xacro/moveit.xacro" />
+
+    <xacro:if value="$(arg use_fake_controller)">
+        <xacro:include filename="z1_description.ros2_control.xacro" />
+        <xacro:z1_description_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+    </xacro:if>
+
+</robot>
