@@ -32,6 +32,15 @@
 
     <sensor>
       <rangefinder name="lidar" site="rf" />
+
+      <!-- Force-Torque Sensor: force + torque on ft_frame -->
+      <force name="fts_sensor_force" site="ft_frame"/>
+      <torque name="fts_sensor_torque" site="ft_frame"/>
+
+      <!-- IMU Sensor: framequat + gyro + accelerometer on imu_frame -->
+      <framequat name="imu_sensor_quat" objtype="site" objname="imu_frame"/>
+      <gyro name="imu_sensor_gyro" site="imu_frame"/>
+      <accelerometer name="imu_sensor_accel" site="imu_frame"/>
     </sensor>
   </raw_inputs>
 

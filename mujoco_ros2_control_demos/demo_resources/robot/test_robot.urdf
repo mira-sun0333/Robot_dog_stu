@@ -211,6 +211,22 @@
     <origin rpy="0 0 -1.5708" xyz="1.0 2.0 0"/>
   </joint>
 
+  <!-- Force-Torque Sensor frame: mounted between ee_link and gripper_base -->
+  <link name="ft_frame"/>
+  <joint name="ft_joint" type="fixed">
+    <parent link="ee_link"/>
+    <child link="ft_frame"/>
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+  </joint>
+
+  <!-- IMU Sensor frame: mounted on the forearm -->
+  <link name="imu_frame"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="forearm"/>
+    <child link="imu_frame"/>
+    <origin rpy="0 0 0" xyz="0.5 0 0"/>
+  </joint>
+
   <!-- To test the model generation from tags within the URDF, we test that when both -->
   <!-- `use_mjcf_from_topic` and `use_pid` args are set to true -->
   <xacro:if value="$(eval use_mjcf_from_topic)">
@@ -249,6 +265,15 @@
 
           <sensor>
             <rangefinder name="lidar" site="rf" />
+
+            <!-- Force-Torque Sensor: force + torque on ft_frame -->
+            <force name="fts_sensor_force" site="ft_frame"/>
+            <torque name="fts_sensor_torque" site="ft_frame"/>
+
+            <!-- IMU Sensor: framequat + gyro + accelerometer on imu_frame -->
+            <framequat name="imu_sensor_quat" objtype="site" objname="imu_frame"/>
+            <gyro name="imu_sensor_gyro" site="imu_frame"/>
+            <accelerometer name="imu_sensor_accel" site="imu_frame"/>
           </sensor>
         </raw_inputs>
 
@@ -439,6 +464,39 @@
       <param name="range_min">0.05</param>
       <param name="range_max">10</param>
       <param name="laserscan_topic">/scan</param>
+    </sensor>
+
+    <!-- Force-Torque Sensor -->
+    <sensor name="fts_sensor">
+      <param name="mujoco_type">fts</param>
+      <param name="mujoco_sensor_name">fts_sensor</param>
+      <param name="force_mjcf_suffix">_force</param>
+      <param name="torque_mjcf_suffix">_torque</param>
+      <state_interface name="force.x"/>
+      <state_interface name="force.y"/>
+      <state_interface name="force.z"/>
+      <state_interface name="torque.x"/>
+      <state_interface name="torque.y"/>
+      <state_interface name="torque.z"/>
+    </sensor>
+
+    <!-- IMU Sensor -->
+    <sensor name="imu_sensor">
+      <param name="mujoco_type">imu</param>
+      <param name="mujoco_sensor_name">imu_sensor</param>
+      <param name="orientation_mjcf_suffix">_quat</param>
+      <param name="angular_velocity_mjcf_suffix">_gyro</param>
+      <param name="linear_acceleration_mjcf_suffix">_accel</param>
+      <state_interface name="orientation.x"/>
+      <state_interface name="orientation.y"/>
+      <state_interface name="orientation.z"/>
+      <state_interface name="orientation.w"/>
+      <state_interface name="angular_velocity.x"/>
+      <state_interface name="angular_velocity.y"/>
+      <state_interface name="angular_velocity.z"/>
+      <state_interface name="linear_acceleration.x"/>
+      <state_interface name="linear_acceleration.y"/>
+      <state_interface name="linear_acceleration.z"/>
     </sensor>
   </ros2_control>
 </robot>
