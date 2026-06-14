@@ -73,3 +73,5 @@ EC_log/
 .catkin_tools/
 *.apk
 *.bag
+*.tar.gz
+*.zip
