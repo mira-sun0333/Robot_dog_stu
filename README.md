@@ -6,164 +6,122 @@
   <a href="https://github.com/google-deepmind/mujoco/actions/workflows/build.yml?query=branch%3Amain" alt="GitHub Actions">
     <img src="https://img.shields.io/github/actions/workflow/status/google-deepmind/mujoco/build.yml?branch=main">
   </a>
-  <a href="https://mujoco.readthedocs.io/" alt="Documentation">
+  <a href="https://mujoco.readthedocs.io/" alt="文档">
     <img src="https://readthedocs.org/projects/mujoco/badge/?version=latest">
   </a>
-  <a href="https://github.com/google-deepmind/mujoco/blob/main/LICENSE" alt="License">
+  <a href="https://github.com/google-deepmind/mujoco/blob/main/LICENSE" alt="许可证">
     <img src="https://img.shields.io/github/license/google-deepmind/mujoco">
   </a>
 </p>
 
-**MuJoCo** stands for **Mu**lti-**Jo**int dynamics with **Co**ntact. It is a
-general purpose physics engine that aims to facilitate research and development
-in robotics, biomechanics, graphics and animation, machine learning, and other
-areas which demand fast and accurate simulation of articulated structures
-interacting with their environment.
+**MuJoCo** 是 **Mu**lti-**Jo**int dynamics with **Co**ntact（带接触的多关节动力学）的缩写。它是一个通用物理引擎，旨在促进机器人学、生物力学、图形与动画、机器学习以及其他需要快速精确模拟关节结构与环境的交互的领域的研究与开发。
 
-This repository is maintained by [Google DeepMind](https://www.deepmind.com/).
+此仓库由 [Google DeepMind](https://www.deepmind.com/) 维护。
 
-MuJoCo has a C API and is intended for researchers and developers. The runtime
-simulation module is tuned to maximize performance and operates on low-level
-data structures that are preallocated by the built-in XML compiler. The library
-includes interactive visualization with a native GUI, rendered in OpenGL. MuJoCo
-further exposes a large number of utility functions for computing
-physics-related quantities.
+MuJoCo 提供 C API，面向研究人员和开发者。运行时仿真模块经过调优以最大化性能，并基于内置 XML 编译器预先分配的低级数据结构运行。该库包含基于 OpenGL 渲染的本地 GUI 交互式可视化功能。MuJoCo 还提供了大量用于计算物理相关量的工具函数。
 
-We also provide [Python bindings] and a plug-in for the [Unity] game engine.
+我们还提供 [Python 绑定] 和 [Unity] 游戏引擎插件。
 
-## Documentation
+## 文档
 
-MuJoCo's documentation can be found at [mujoco.readthedocs.io]. Upcoming
-features due for the next release can be found in the [changelog] in the
-"latest" branch.
+MuJoCo 的文档可在 [mujoco.readthedocs.io] 找到。下一版本即将推出的功能可在 `latest` 分支的 [更新日志] 中查看。
 
-## Getting Started
+## 快速入门
 
-There are two easy ways to get started with MuJoCo:
+有两种简单的方式开始使用 MuJoCo：
 
-1. **Run `simulate` on your machine.**
-[This video](https://www.youtube.com/watch?v=P83tKA1iz2Y) shows a screen capture
-of `simulate`, MuJoCo's native interactive viewer. Follow the steps described in
-the [Getting Started] section of the documentation to get `simulate` running on
-your machine.
+1. **在本地运行 `simulate`。**
+[该视频](https://www.youtube.com/watch?v=P83tKA1iz2Y) 展示了 `simulate`（MuJoCo 的本地交互式查看器）的屏幕录像。按照文档中 [快速入门] 部分的步骤操作，即可在你的机器上运行 `simulate`。
 
-2. **Explore our online IPython notebooks.**
-If you are a Python user, you might want to start with our tutorial notebooks
-running on Google Colab:
+2. **探索我们的在线 IPython 笔记本。**
+如果你是 Python 用户，可以从我们在 Google Colab 上运行的教程笔记本开始：
 
- - The **introductory** tutorial teaches MuJoCo basics:
-   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/tutorial.ipynb)
- - The **Model Editing** tutorial shows how to create and edit models procedurally:
-   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/mjspec.ipynb)
- - The **rollout** tutorial shows how to use the multithreaded `rollout` module:
-   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/rollout.ipynb)
- - The **LQR** tutorial synthesizes a linear-quadratic controller, balancing a
-   humanoid on one leg:
-   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/LQR.ipynb)
- - The **least-squares** tutorial explains how to use the Python-based nonlinear
-   least-squares solver:
-   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/least_squares.ipynb)
- - The **MJX** tutorial provides usage examples of
-   [MuJoCo XLA](https://mujoco.readthedocs.io/en/stable/mjx.html), a branch of MuJoCo written in JAX:
-   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/mjx/tutorial.ipynb)
- - The **differentiable physics** tutorial trains locomotion policies with
-   analytical gradients automatically derived from MuJoCo's physics step:
-   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/mjx/training_apg.ipynb)
+ - **入门**教程讲解 MuJoCo 基础知识：
+   [![在 Colab 中打开](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/tutorial.ipynb)
+ - **模型编辑**教程展示如何以编程方式创建和编辑模型：
+   [![在 Colab 中打开](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/mjspec.ipynb)
+ - **rollout** 教程展示如何使用多线程 `rollout` 模块：
+   [![在 Colab 中打开](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/rollout.ipynb)
+ - **LQR** 教程合成线性二次型控制器，使人形机器人单腿保持平衡：
+   [![在 Colab 中打开](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/LQR.ipynb)
+ - **最小二乘**教程讲解如何使用基于 Python 的非线性最小二乘求解器：
+   [![在 Colab 中打开](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/least_squares.ipynb)
+ - **MJX** 教程提供了 [MuJoCo XLA](https://mujoco.readthedocs.io/en/stable/mjx.html)（使用 JAX 编写的 MuJoCo 分支）的使用示例：
+   [![在 Colab 中打开](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/mjx/tutorial.ipynb)
+ - **可微分物理**教程利用 MuJoCo 物理步骤自动推导的解析梯度来训练运动策略：
+   [![在 Colab 中打开](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/mjx/training_apg.ipynb)
 
-## Installation
+## 安装
 
-### Prebuilt binaries
+### 预编译二进制包
 
-Versioned releases are available as precompiled binaries from the GitHub
-[releases page], built for Linux (x86-64 and AArch64), Windows (x86-64 only),
-and macOS (universal). This is the recommended way to use the software.
+GitHub [发布页面] 上提供了版本化的预编译二进制包，支持 Linux（x86-64 和 AArch64）、Windows（仅 x86-64）和 macOS（通用版）。这是推荐的使用方式。
 
-### Building from source
+### 从源码构建
 
-Users who wish to build MuJoCo from source should consult the [build from
-source] section of the documentation. However, note that the commit at
-the tip of the `main` branch may be unstable.
+希望从源码构建 MuJoCo 的用户应参考文档中 [从源码构建] 部分。但请注意，`main` 分支的最新提交可能不稳定。
 
-### Python (>= 3.10)
+### Python（>= 3.10）
 
-The native Python bindings, which come pre-packaged with a copy of MuJoCo, can
-be installed from [PyPI] via:
+原生 Python 绑定已预打包 MuJoCo 副本，可通过 [PyPI] 安装：
 
 ```bash
 pip install mujoco
 ```
 
-Note that Pre-built Linux wheels target `manylinux2014`, see
-[here](https://github.com/pypa/manylinux) for compatible distributions. For more
-information such as building the bindings from source, see the [Python bindings]
-section of the documentation.
+注意：预构建的 Linux wheel 包目标为 `manylinux2014`，兼容的发行版请参见 [此处](https://github.com/pypa/manylinux)。有关从源码构建绑定等更多信息，请参阅文档中 [Python 绑定] 部分。
 
-## Versioning
+## 版本管理
 
-We aim to release MuJoCo in the first week of each month. Our versioning
-standards changed to modified Semantic Versioning in 3.5.0,
-see [versioning](VERSIONING.md) for details.
+我们目标在每月第一周发布 MuJoCo。自 3.5.0 版本起，版本控制标准已改为改进版语义化版本控制，详见 [VERSIONING.md](VERSIONING.md)。
 
-## Contributing
+## 贡献指南
 
-We welcome community engagement: questions, requests for help, bug reports and
-feature requests. To read more about bug reports, feature requests and more
-ambitious contributions, please see our [contributors guide](CONTRIBUTING.md)
-and [style guide](STYLEGUIDE.md).
+我们欢迎社区参与：提问、求助、Bug 报告和功能请求。要了解更多关于 Bug 报告、功能请求及更具挑战性的贡献，请参阅 [贡献者指南](CONTRIBUTING.md) 和 [代码规范](STYLEGUIDE.md)。
 
-## Asking Questions
+## 提问
 
-Questions and requests for help are welcome as a GitHub
-["Asking for Help" Discussion](https://github.com/google-deepmind/mujoco/discussions/categories/asking-for-help)
-and should focus on a specific problem or question.
+欢迎通过 GitHub
+["寻求帮助" 讨论区](https://github.com/google-deepmind/mujoco/discussions/categories/asking-for-help)
+提出问题或寻求帮助，请聚焦于特定的问题。
 
-## Bug reports and feature requests
+## Bug 报告和功能请求
 
-GitHub [Issues](https://github.com/google-deepmind/mujoco/issues) are reserved
-for bug reports, feature requests and other development-related subjects.
+GitHub [Issues](https://github.com/google-deepmind/mujoco/issues) 专门用于 Bug 报告、功能请求和其他与开发相关的事务。
 
-## Related software
-MuJoCo is the backbone for numerous environment packages. Below we list several
-bindings and converters.
+## 相关软件
 
-### Bindings
+MuJoCo 是众多环境包的核心基础。下面列出了一些绑定和转换工具。
 
-These packages give users of various languages access to MuJoCo functionality:
+### 绑定
 
-#### First-party bindings:
+这些包为不同语言的用户提供了访问 MuJoCo 功能的能力：
 
-- [Python bindings](https://mujoco.readthedocs.io/en/stable/python.html)
-  - [dm_control](https://github.com/google-deepmind/dm_control), Google
-    DeepMind's related environment stack, includes
-    [PyMJCF](https://github.com/google-deepmind/dm_control/blob/main/dm_control/mjcf/README.md),
-    a module for procedural manipulation of MuJoCo models.
-- [JavaScript bindings and WebAssembly support](/wasm/README.md) (inspired [stillonearth](https://github.com/stillonearth) and [zalo](https://github.com/zalo)'s community projects; [mjswan](https://github.com/ttktjmt/mjswan) extends these with real-time policy control, interactive force
-application, and more).
-- [C# bindings and Unity plug-in](https://mujoco.readthedocs.io/en/stable/unity.html)
+#### 官方绑定：
 
-#### Third-party bindings:
+- [Python 绑定](https://mujoco.readthedocs.io/en/stable/python.html)
+  - [dm_control](https://github.com/google-deepmind/dm_control)，Google DeepMind 的相关环境技术栈，包含 [PyMJCF](https://github.com/google-deepmind/dm_control/blob/main/dm_control/mjcf/README.md)，一个用于程序化操作 MuJoCo 模型的模块。
+- [JavaScript 绑定和 WebAssembly 支持](/wasm/README.md)（受 [stillonearth](https://github.com/stillonearth) 和 [zalo](https://github.com/zalo) 社区项目的启发；[mjswan](https://github.com/ttktjmt/mjswan) 在此基础上扩展了实时策略控制、交互式施加力等功能）。
+- [C# 绑定和 Unity 插件](https://mujoco.readthedocs.io/en/stable/unity.html)
 
-- **MATLAB Simulink**: [Simulink Blockset for MuJoCo Simulator](https://github.com/mathworks-robotics/mujoco-simulink-blockset)
-  by [Manoj Velmurugan](https://github.com/vmanoj1996).
-- **Swift**: [swift-mujoco](https://github.com/liuliu/swift-mujoco)
-- **Java**: [mujoco-java](https://github.com/CommonWealthRobotics/mujoco-java)
-- **Julia**: [MuJoCo.jl](https://github.com/JamieMair/MuJoCo.jl)
-- **Rust**: [MuJoCo-rs](https://github.com/davidhozic/mujoco-rs)
+#### 第三方绑定：
 
-### Converters
+- **MATLAB Simulink**：[Simulink Blockset for MuJoCo Simulator](https://github.com/mathworks-robotics/mujoco-simulink-blockset)，作者 [Manoj Velmurugan](https://github.com/vmanoj1996)。
+- **Swift**：[swift-mujoco](https://github.com/liuliu/swift-mujoco)
+- **Java**：[mujoco-java](https://github.com/CommonWealthRobotics/mujoco-java)
+- **Julia**：[MuJoCo.jl](https://github.com/JamieMair/MuJoCo.jl)
+- **Rust**：[MuJoCo-rs](https://github.com/davidhozic/mujoco-rs)
 
-- **OpenSim**: [MyoConverter](https://github.com/MyoHub/myoconverter) converts
-  OpenSim models to MJCF.
-- **SDFormat**: [gz-mujoco](https://github.com/gazebosim/gz-mujoco/) is a
-  two-way SDFormat <-> MJCF conversion tool.
-- **OBJ**: [obj2mjcf](https://github.com/kevinzakka/obj2mjcf)
-  a script for converting composite OBJ files into a loadable MJCF model.
-- **onshape**: [Onshape to Robot](https://github.com/rhoban/onshape-to-robot)
-  Converts [onshape](https://www.onshape.com/en/) CAD assemblies to MJCF.
+### 转换工具
 
-## Citation
+- **OpenSim**：[MyoConverter](https://github.com/MyoHub/myoconverter) 将 OpenSim 模型转换为 MJCF 格式。
+- **SDFormat**：[gz-mujoco](https://github.com/gazebosim/gz-mujoco/) 是一个 SDFormat <-> MJCF 双向转换工具。
+- **OBJ**：[obj2mjcf](https://github.com/kevinzakka/obj2mjcf)，一个将复合 OBJ 文件转换为可加载 MJCF 模型的脚本。
+- **Onshape**：[Onshape to Robot](https://github.com/rhoban/onshape-to-robot)，将 [Onshape](https://www.onshape.com/en/) CAD 装配体转换为 MJCF。
 
-If you use MuJoCo for published research, please cite:
+## 引用
+
+如果你在已发表的研究中使用了 MuJoCo，请引用：
 
 ```
 @inproceedings{todorov2012mujoco,
@@ -177,28 +135,23 @@ If you use MuJoCo for published research, please cite:
 }
 ```
 
-## License and Disclaimer
+## 许可证与免责声明
 
-Copyright 2021 DeepMind Technologies Limited.
+版权所有 2021 DeepMind Technologies Limited。
 
-Box collision code ([`engine_collision_box.c`](https://github.com/google-deepmind/mujoco/blob/main/src/engine/engine_collision_box.c))
-is Copyright 2016 Svetoslav Kolev.
+盒子碰撞代码（[`engine_collision_box.c`](https://github.com/google-deepmind/mujoco/blob/main/src/engine/engine_collision_box.c)）版权所有 2016 Svetoslav Kolev。
 
-ReStructuredText documents, images, and videos in the `doc` directory are made
-available under the terms of the Creative Commons Attribution 4.0 (CC BY 4.0)
-license. You may obtain a copy of the License at
-https://creativecommons.org/licenses/by/4.0/legalcode.
+`doc` 目录中的 ReStructuredText 文档、图片和视频均依照 Creative Commons Attribution 4.0（CC BY 4.0）许可协议提供。你可以在 https://creativecommons.org/licenses/by/4.0/legalcode 获取该许可证的副本。
 
-Source code is licensed under the Apache License, Version 2.0. You may obtain a
-copy of the License at https://www.apache.org/licenses/LICENSE-2.0.
+源代码依照 Apache License, Version 2.0 许可。你可以在 https://www.apache.org/licenses/LICENSE-2.0 获取该许可证的副本。
 
-This is not an officially supported Google product.
+这不是一个由 Google 官方支持的产品。
 
-[build from source]: https://mujoco.readthedocs.io/en/latest/programming#building-from-source
-[Getting Started]: https://mujoco.readthedocs.io/en/latest/programming#getting-started
+[从源码构建]: https://mujoco.readthedocs.io/en/latest/programming#building-from-source
+[快速入门]: https://mujoco.readthedocs.io/en/latest/programming#getting-started
 [Unity]: https://unity.com/
-[releases page]: https://github.com/google-deepmind/mujoco/releases
+[发布页面]: https://github.com/google-deepmind/mujoco/releases
 [mujoco.readthedocs.io]: https://mujoco.readthedocs.io
-[changelog]: https://mujoco.readthedocs.io/en/latest/changelog.html
-[Python bindings]: https://mujoco.readthedocs.io/en/stable/python.html#python-bindings
+[更新日志]: https://mujoco.readthedocs.io/en/latest/changelog.html
+[Python 绑定]: https://mujoco.readthedocs.io/en/stable/python.html#python-bindings
 [PyPI]: https://pypi.org/project/mujoco/
