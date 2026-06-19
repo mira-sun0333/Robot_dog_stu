@@ -11,14 +11,15 @@
         <child link="link00"/>
     </joint>
 
+    <!-- ===== link00: Base (dark charcoal) ===== -->
     <link name="link00">
         <visual>
             <origin rpy="0 0 0" xyz="0 0 0"/>
             <geometry>
                 <mesh filename="package://z1_description/meshes/visual/z1_Link00.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="Base">
+                <color rgba="0.18 0.18 0.20 1.0"/>
             </material>
         </visual>
         <collision>
@@ -33,6 +34,7 @@
         </inertial>
     </link>
 
+    <!-- ===== joint1 (revolute Z) + link01: Upper arm 1 (orange) ===== -->
     <joint name="joint1" type="revolute">
         <origin rpy="0 0 0" xyz="0 0 0.0585"/>
         <parent link="link00"/>
@@ -47,8 +49,8 @@
             <geometry>
                 <mesh filename="package://z1_description/meshes/visual/z1_Link01.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="UpperArm1">
+                <color rgba="0.88 0.40 0.10 1.0"/>
             </material>
         </visual>
         <collision>
@@ -63,6 +65,7 @@
         </inertial>
     </link>
 
+    <!-- ===== joint2 (revolute Y) + link02: Upper arm 2 (red-orange) ===== -->
     <joint name="joint2" type="revolute">
         <origin rpy="0 0 0" xyz="0 0 0.045"/>
         <parent link="link01"/>
@@ -77,8 +80,8 @@
             <geometry>
                 <mesh filename="package://z1_description/meshes/visual/z1_Link02.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="UpperArm2">
+                <color rgba="0.82 0.18 0.08 1.0"/>
             </material>
         </visual>
         <collision>
@@ -93,6 +96,7 @@
         </inertial>
     </link>
 
+    <!-- ===== joint3 (revolute Y) + link03: Upper arm 3 (coral) ===== -->
     <joint name="joint3" type="revolute">
         <origin rpy="0 0 0" xyz="-0.35 0 0"/>
         <parent link="link02"/>
@@ -107,8 +111,8 @@
             <geometry>
                 <mesh filename="package://z1_description/meshes/visual/z1_Link03.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="UpperArm3">
+                <color rgba="0.85 0.35 0.12 1.0"/>
             </material>
         </visual>
         <collision>
@@ -123,6 +127,7 @@
         </inertial>
     </link>
 
+    <!-- ===== joint4 (revolute Y) + link04: Forearm 1 (steel blue) ===== -->
     <joint name="joint4" type="revolute">
         <origin rpy="0 0 0" xyz="0.218 0 0.057"/>
         <parent link="link03"/>
@@ -137,8 +142,8 @@
             <geometry>
                 <mesh filename="package://z1_description/meshes/visual/z1_Link04.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="Forearm1">
+                <color rgba="0.18 0.35 0.68 1.0"/>
             </material>
         </visual>
         <collision>
@@ -153,6 +158,7 @@
         </inertial>
     </link>
 
+    <!-- ===== joint5 (revolute Z) + link05: Forearm 2 (royal blue) ===== -->
     <joint name="joint5" type="revolute">
         <origin rpy="0 0 0" xyz="0.07 0 0"/>
         <parent link="link04"/>
@@ -167,8 +173,8 @@
             <geometry>
                 <mesh filename="package://z1_description/meshes/visual/z1_Link05.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="Forearm2">
+                <color rgba="0.12 0.28 0.62 1.0"/>
             </material>
         </visual>
         <collision>
@@ -183,6 +189,7 @@
         </inertial>
     </link>
 
+    <!-- ===== joint6 (revolute X) + link06: Wrist (light blue) ===== -->
     <joint name="joint6" type="revolute">
         <origin rpy="0 0 0" xyz="0.0492 0 0"/>
         <parent link="link05"/>
@@ -197,8 +204,8 @@
             <geometry>
                 <mesh filename="package://z1_description/meshes/visual/z1_Link06.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="Wrist">
+                <color rgba="0.22 0.42 0.78 1.0"/>
             </material>
         </visual>
         <collision>
@@ -213,6 +220,7 @@
         </inertial>
     </link>
 
+    <!-- ===== Gripper (gold/yellow) ===== -->
     <xacro:if value="$(arg UnitreeGripper)">
         <joint name="jointGripperStator" type="fixed">
             <origin rpy="0 0 0" xyz="0.051 0 0"/>
@@ -225,8 +233,8 @@
                 <geometry>
                     <mesh filename="package://z1_description/meshes/visual/z1_GripperStator.dae" scale="1 1 1"/>
                 </geometry>
-                <material name="Grey">
-                    <color rgba="0.3 0.3 0.3 1.0"/>
+                <material name="Gripper">
+                    <color rgba="0.82 0.68 0.10 1.0"/>
                 </material>
             </visual>
             <collision>
@@ -254,8 +262,8 @@
                 <geometry>
                     <mesh filename="package://z1_description/meshes/visual/z1_GripperMover.dae" scale="1 1 1"/>
                 </geometry>
-                <material name="Grey">
-                    <color rgba="0.3 0.3 0.3 1.0"/>
+                <material name="Gripper">
+                    <color rgba="0.85 0.72 0.08 1.0"/>
                 </material>
             </visual>
             <collision>

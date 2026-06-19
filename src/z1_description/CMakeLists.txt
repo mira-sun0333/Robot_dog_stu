@@ -11,6 +11,7 @@ find_package(ament_cmake REQUIRED)
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
 install(DIRECTORY xacro launch config meshes worlds DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/pick_and_place.py scripts/keyboard_control.py scripts/publish_scene.py scripts/load_controllers.py scripts/pub_robot_desc.py DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

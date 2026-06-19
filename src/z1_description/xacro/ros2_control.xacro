@@ -3,7 +3,7 @@
 
     <xacro:macro name="z1_ros2_control" params="name prefix:='' use_gripper:=false">
 
-        <ros2_control name="${name}" type="system">
+        <ros2_control name="controller_manager" type="system">
 
             <hardware>
                 <plugin>gz_ros2_control/GazeboSimSystem</plugin>

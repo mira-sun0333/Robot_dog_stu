@@ -17,14 +17,15 @@
         <child link="link00"/>
     </joint>
 
+    <!-- ===== link00: Base (dark charcoal) ===== -->
     <link name="link00">
         <visual>
             <origin rpy="0 0 0" xyz="0 0 0"/>
             <geometry>
                 <mesh filename="$(find z1_description)/meshes/visual/z1_Link00.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="Base">
+                <color rgba="0.18 0.18 0.20 1.0"/>
             </material>
         </visual>
         <collision>
@@ -51,14 +52,15 @@
         <limit effort="${torqueMax}" velocity="${velocityMax}" lower="${joint1_PositionMin}" upper="${joint1_PositionMax}"/>
     </joint>
 
+    <!-- ===== link01: Upper arm 1 (orange) ===== -->
     <link name="link01">
         <visual>
             <origin rpy="0 0 0" xyz="0 0 0"/>
             <geometry>
                 <mesh filename="$(find z1_description)/meshes/visual/z1_Link01.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="UpperArm1">
+                <color rgba="0.88 0.40 0.10 1.0"/>
             </material>
         </visual>
         <collision>
@@ -85,14 +87,15 @@
         <limit effort="${2*torqueMax}" velocity="${velocityMax}" lower="${joint2_PositionMin}" upper="${joint2_PositionMax}"/>
     </joint>
 
+    <!-- ===== link02: Upper arm 2 (red-orange) ===== -->
     <link name="link02">
         <visual>
             <origin rpy="0 0 0" xyz="0 0 0"/>
             <geometry>
                 <mesh filename="$(find z1_description)/meshes/visual/z1_Link02.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="UpperArm2">
+                <color rgba="0.82 0.18 0.08 1.0"/>
             </material>
         </visual>
         <collision>
@@ -119,14 +122,15 @@
         <limit effort="${torqueMax}" velocity="${velocityMax}" lower="${joint3_PositionMin}" upper="${joint3_PositionMax}"/>
     </joint>
 
+    <!-- ===== link03: Upper arm 3 (coral) ===== -->
     <link name="link03">
         <visual>
             <origin rpy="0 0 0" xyz="0 0 0"/>
             <geometry>
                 <mesh filename="$(find z1_description)/meshes/visual/z1_Link03.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="UpperArm3">
+                <color rgba="0.85 0.35 0.12 1.0"/>
             </material>
         </visual>
         <collision>
@@ -153,14 +157,15 @@
         <limit effort="${torqueMax}" velocity="${velocityMax}" lower="${joint4_PositionMin}" upper="${joint4_PositionMax}"/>
     </joint>
 
+    <!-- ===== link04: Forearm 1 (steel blue) ===== -->
     <link name="link04">
         <visual>
             <origin rpy="0 0 0" xyz="0 0 0"/>
             <geometry>
                 <mesh filename="$(find z1_description)/meshes/visual/z1_Link04.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="Forearm1">
+                <color rgba="0.18 0.35 0.68 1.0"/>
             </material>
         </visual>
         <collision>
@@ -187,14 +192,15 @@
         <limit effort="${torqueMax}" velocity="${velocityMax}" lower="${joint5_PositionMin}" upper="${joint5_PositionMax}"/>
     </joint>
 
+    <!-- ===== link05: Forearm 2 (royal blue) ===== -->
     <link name="link05">
         <visual>
             <origin rpy="0 0 0" xyz="0 0 0"/>
             <geometry>
                 <mesh filename="$(find z1_description)/meshes/visual/z1_Link05.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="Forearm2">
+                <color rgba="0.12 0.28 0.62 1.0"/>
             </material>
         </visual>
         <collision>
@@ -221,14 +227,15 @@
         <limit effort="${torqueMax}" velocity="${velocityMax}" lower="${joint6_PositionMin}" upper="${joint6_PositionMax}"/>
     </joint>
 
+    <!-- ===== link06: Wrist (light blue) ===== -->
     <link name="link06">
         <visual>
             <origin rpy="0 0 0" xyz="0 0 0"/>
             <geometry>
                 <mesh filename="$(find z1_description)/meshes/visual/z1_Link06.dae" scale="1 1 1"/>
             </geometry>
-            <material name="Grey">
-                <color rgba="0.3 0.3 0.3 1.0"/>
+            <material name="Wrist">
+                <color rgba="0.22 0.42 0.78 1.0"/>
             </material>
         </visual>
         <collision>
@@ -246,6 +253,7 @@
         </inertial>
     </link>
 
+    <!-- ===== Gripper (gold/yellow) ===== -->
     <xacro:if value="$(arg UnitreeGripper)">
         <joint name="jointGripperStator" type="fixed">
             <origin rpy="0 0 0" xyz="0.051 0.0 0.0"/>
@@ -258,8 +266,8 @@
                 <geometry>
                     <mesh filename="$(find z1_description)/meshes/visual/z1_GripperStator.dae" scale="1 1 1"/>
                 </geometry>
-                <material name="Grey">
-                    <color rgba="0.3 0.3 0.3 1.0"/>
+                <material name="Gripper">
+                    <color rgba="0.82 0.68 0.10 1.0"/>
                 </material>
             </visual>
             <collision>
@@ -291,8 +299,8 @@
                 <geometry>
                     <mesh filename="$(find z1_description)/meshes/visual/z1_GripperMover.dae" scale="1 1 1"/>
                 </geometry>
-                <material name="Grey">
-                    <color rgba="0.3 0.3 0.3 1.0"/>
+                <material name="Gripper">
+                    <color rgba="0.85 0.72 0.08 1.0"/>
                 </material>
             </visual>
             <collision>

@@ -17,7 +17,7 @@ sudo apt install -y ros-humble-moveit ros-humble-moveit-setup-assistant
 
 ```bash
 colcon build --packages-select z1_description moveit_config
-source install/setup.bash
+source install/setup.zsh
 ```
 
 ---
@@ -27,15 +27,25 @@ source install/setup.bash
 ### 仅仿真（Gazebo + 控制器）
 
 ```bash
-source install/setup.bash
+source install/setup.zsh
 ros2 launch z1_description z1_ign_gazebo.launch.py
 ```
 
 ### 2. 仿真 + MoveIt 运动规划
 
 ```bash
-source install/setup.bash
+source install/setup.zsh
 ros2 launch z1_description ign_gazebo_moveit.launch.py
+```
+
+# 带参数启动
+## 不带夹爪
+```bash
+ros2 launch z1_description ign_gazebo_moveit.launch.py use_gripper:=false
+```
+## 指定仿真世界
+```bash
+ros2 launch z1_description z1_ign_gazebo.launch.py world:=/path/to/world.sdf
 ```
 
 等待 ~17 秒后 RViz 打开，选择 `z1_arm` 规划组，拖动末端球体，点击 **Plan & Execute**。
