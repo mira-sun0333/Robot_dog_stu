@@ -16,7 +16,7 @@ import os
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 # from launch.conditions import IfCondition #判断是否执行
-# from launch.conditions import UnlessCondition #取反
+from launch.conditions import UnlessCondition
 # from launch.substitutions import PythonExpression #运行时计算表达式
 # 文件包含相关-------------------
 from launch.actions import IncludeLaunchDescription
@@ -33,7 +33,7 @@ from ament_index_python.packages import get_package_share_directory
 # urdf文件处理相关--------------
 # from launch_ros.parameter_descriptions import ParameterValue
 # from launch.substitutions import Command
-from launch.actions import TimerAction
+from launch.actions import TimerAction # 延时执行某个动作
 """
     优化启动顺序后的launch文件
 """
@@ -45,10 +45,12 @@ def generate_launch_description():
     ld.add_action(DeclareLaunchArgument('champ_delay', default_value='1.0'))
     ld.add_action(DeclareLaunchArgument('nav2_delay', default_value='5.0'))
     ld.add_action(DeclareLaunchArgument('controller_manager_timeout', default_value='60.0'))
+    ld.add_action(DeclareLaunchArgument('headless', default_value='false'))
     spawn_entity_delay = LaunchConfiguration('spawn_entity_delay')
     champ_delay = LaunchConfiguration('champ_delay')
     nav2_delay = LaunchConfiguration('nav2_delay')
     controller_manager_timeout = LaunchConfiguration('controller_manager_timeout')
+    headless = LaunchConfiguration('headless')
 
     #获取ros_gz_sim功能包路径
     ros_gz_sim_path = get_package_share_directory('ros_gz_sim')
@@ -64,7 +66,8 @@ def generate_launch_description():
     # ld.add_action(SetEnvironmentVariable('IGN_GAZEBO_RESOURCE_PATH', ign_models_path))
     # 相对路径(更稳定)
     ign_models_path = 'ign_models'
-    ld.add_action(SetEnvironmentVariable('IGN_GAZEBO_RESOURCE_PATH', ign_models_path))
+    # 设置环境变量,让ignition gazebo 能够找到模型文件
+    ld.add_action(SetEnvironmentVariable('IGN_GAZEBO_RESOURCE_PATH', ign_models_path)) 
 
     gazebo_visualize_node = IncludeLaunchDescription(
         launch_description_source=PythonLaunchDescriptionSource(
@@ -83,7 +86,7 @@ def generate_launch_description():
     # SetEnvironmentVariable 是同步动作，add_action 后立即生效，无需等待
     ld.add_action(gazebo_visualize_node)
 
-    #加载小车模型的launch文件
+    #加载机器狗的模型的launch文件
     dog_description_node = IncludeLaunchDescription(
         launch_description_source=PythonLaunchDescriptionSource(
             os.path.join(
@@ -139,13 +142,14 @@ def generate_launch_description():
     )
     # ros_bridge_node 由 ros_gz_sim_node 退出后触发启动，不再立即启动
 
-    #启动rviz2
+    #启动rviz2 (headless模式下跳过)
     rviz2_node = Node(
         package='rviz2',
         executable='rviz2',
         # arguments=['-d', os.path.join(this_package_path,'rviz','ign_dog.rviz')],
         arguments=['-d', os.path.join(this_package_path,'rviz','nav2.rviz')],
-        output='screen'
+        output='screen',
+        condition=UnlessCondition(headless)
     )
     ld.add_action(rviz2_node)
 
@@ -178,19 +182,19 @@ def generate_launch_description():
         executable='spawner',
         name='jsb_spawner',
         arguments=[
-            'joint_state_broadcaster',
+            'joint_state_broadcaster', # 启动控制器 joint_state_broadcaster, 发布关节状态
             '--controller-manager', controller_manager,
             '--controller-manager-timeout', controller_manager_timeout,
         ],
         output='screen',
     )
-
+    # 启动控制器 legs_controller, 控制机器狗的腿
     legs_spawner = Node(
         package='controller_manager',
         executable='spawner',
         name='legs_spawner',
         arguments=[
-            'legs_controller',
+            'legs_controller', # 启动控制器 legs_controller, 控制机器狗的腿
             '--controller-manager', controller_manager,
             '--controller-manager-timeout', controller_manager_timeout,
         ],
@@ -216,7 +220,7 @@ def generate_launch_description():
         )
     )
 
-    #启动cham
+    #启动champ运动控制算法
     config_pkg_share = os.path.join(get_package_share_directory('go2_config'))
     descr_pkg_share = os.path.join(get_package_share_directory('go2_description'))
     
